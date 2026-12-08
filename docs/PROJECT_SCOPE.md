@@ -1,0 +1,8 @@
+# Project scope
+Status: planning baseline; specifications evolve through reviewed issues and ADRs.
+Atlas is a fictional logistics platform operating in MZ, ZA and SZ. Four DRF services: Shipment (customers, addresses, quotations, shipments, packages, tracking); Warehouse (locations, inventory, transfers, discrepancies); Delivery (drivers, vehicles, collection, scheduling, attempts, proof); Integration (customs, carrier files, webhooks, notifications). Keycloak owns identities, not customer business records.
+Actors: customer, shipment operator, warehouse operator/manager, delivery coordinator, driver, integration operator, auditor, administrator, external partner.
+V1: complete a domestic shipment with three services and synchronous/manual coordination. V2: international shipment with four services, SOAP customs and SFTP carrier, gateway, identity, events, central logging. V3: Redis, concurrency and distributed recovery, performance, security, deployability.
+Excluded: actual customs law, real customer/payment data, payment processing, full frontend, mobile apps, live GPS, route optimisation, accounting. A minimal HTML/JS client serves browser security experiments.
+Required stack: Django DRF, PostgreSQL, Swagger/OpenAPI, NGINX reverse proxy, Kong, Keycloak, RabbitMQ, Redis, Graylog, FTP then SFTP, SOAP/XML. Supporting tools are provisional: Docker/Compose, Gunicorn, Celery, Zeep, pytest, Locust, GitHub Actions, object storage, Prometheus/Grafana/OpenTelemetry.
+No production claim before exit gates. FTP and intentionally insecure examples stay in isolated local labs.
