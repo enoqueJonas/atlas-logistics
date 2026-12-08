@@ -9,6 +9,7 @@ media
 
 # Python # 
 *.py[cod] 
+__pycache__/
 *$py.class 
 
 
