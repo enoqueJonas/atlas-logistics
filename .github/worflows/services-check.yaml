@@ -16,15 +16,14 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      env:
-        DB_HOST: localhost
-        DB_PORT: '5432'
-        DB_NAME: atlas_shipment_workflow
-        DB_USER: atlas_user_workflow
-        DB_PASSWORD: secret
-        DJANGO_DEBUG: 'False'
-        DJANGO_ALLOWED_HOSTS: 'localhost,127.0.0.1'
-        DJANGO_SECRET_KEY: 'atlas-ci-only-dummy-secret-key'
+      DB_HOST: localhost
+      DB_PORT: '5432'
+      DB_NAME: atlas_shipment_workflow
+      DB_USER: atlas_user_workflow
+      DB_PASSWORD: secret
+      DJANGO_DEBUG: 'False'
+      DJANGO_ALLOWED_HOSTS: 'localhost,127.0.0.1'
+      DJANGO_SECRET_KEY: 'atlas-ci-only-dummy-secret-key'
 
     services:
       db:
