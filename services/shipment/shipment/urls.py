@@ -16,7 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from customer import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('health/live', views.health_cheak)
 ]
