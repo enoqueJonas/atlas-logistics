@@ -1,0 +1,69 @@
+name: Services Check
+
+permissions:
+  contents: read
+
+on:
+  push: 
+    branches:
+      - 'main'
+  pull_request:
+    branches:
+      - 'main'
+
+jobs:
+  basic-checks: 
+    runs-on: ubuntu-latest
+
+    env:
+      DB_HOST: localhost
+      DB_PORT: '5432'
+      DB_NAME: atlas_shipment_workflow
+      DB_USER: atlas_user_workflow
+      DB_PASSWORD: secret
+      DJANGO_DEBUG: 'False'
+      DJANGO_ALLOWED_HOSTS: 'localhost,127.0.0.1'
+      DJANGO_SECRET_KEY: 'atlas-ci-only-dummy-secret-key'
+
+    services:
+      db:
+        image: postgres:17.12-alpine
+        ports: 
+          - 5432:5432
+        env:
+          POSTGRES_DB: atlas_shipment_workflow
+          POSTGRES_USER: atlas_user_workflow
+          POSTGRES_PASSWORD: secret
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache-dependency-path: services/shipment/requirements.txt
+          cache: 'pip'
+
+      - name: Install Dependencies
+        working-directory: services/shipment
+        run: pip install -r requirements.txt
+
+      - name: Django System Checks
+        working-directory: services/shipment
+        run: python manage.py check
+
+      - name: Django Migrations
+        working-directory: services/shipment
+        run: python manage.py migrate && python manage.py makemigrations --check --dry-run
+
+      - name: Automated Tests
+        working-directory: services/shipment
+        run:  python manage.py test
+
+    
