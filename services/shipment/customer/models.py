@@ -1,12 +1,12 @@
-from django.db import models
+from django.db import models, transaction
 import uuid
 
 # Create your models here.
 
 
 class Customer(models.Model):
-    """ 
-        Model for customers 
+    """
+        Model for customers
     """
 
     class Type(models.TextChoices):
@@ -73,3 +73,20 @@ class Customer(models.Model):
                 name="unique_last_name_per_phone_number"
             )
         ]
+
+    def save(self, *args, **kwargs):
+        if not self.customer_number:
+            with transaction.atomic():
+                last_obj = (
+                    Customer.objects.select_for_update()
+                    .order_by('-customer_number')
+                    .first()
+                )
+                if last_obj and last_obj.customer_number:
+                    last_number = int(last_obj.customer_number.split('-')[1])
+                    next_number = last_number + 1
+                else:
+                    next_number = 1
+
+                self.customer_number = f"CUS-{next_number:08d}"
+        super().save(*args, **kwargs)
