@@ -24,4 +24,5 @@ class CreateCustomerSerializer(serializers.Serializer):
 class CustomerSerializer(serializers.ModelSerializer):
     class Meta:
         model = Customer
-        fields = ['id, customer_number, customer_type, first_name, last_name, email, phone_number, country_code, status, created_at, updated_at']
+        fields = ['id', 'customer_number', 'customer_type', 'first_name', 'last_name',
+                  'email', 'phone_number', 'country_code', 'status', 'created_at', 'updated_at']

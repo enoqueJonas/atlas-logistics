@@ -40,7 +40,9 @@ class Customer(models.Model):
     last_name = models.CharField(
         max_length=100
     )
-    email = models.EmailField()
+    email = models.EmailField(
+        unique=True
+    )
     phone_number = models.CharField(
         max_length=16,
         blank=True
@@ -65,13 +67,9 @@ class Customer(models.Model):
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=["first_name", "phone_number"],
+                fields=["first_name", "last_name", "phone_number"],
                 name='unique_first_name_per_phone_number'
             ),
-            models.UniqueConstraint(
-                fields=["last_name", "phone_number"],
-                name="unique_last_name_per_phone_number"
-            )
         ]
 
     def save(self, *args, **kwargs):
@@ -89,4 +87,4 @@ class Customer(models.Model):
                     next_number = 1
 
                 self.customer_number = f"CUS-{next_number:08d}"
-        super().save(*args, **kwargs)
+                super().save(*args, **kwargs)
