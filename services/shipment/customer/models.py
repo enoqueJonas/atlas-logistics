@@ -41,7 +41,9 @@ class Customer(models.Model):
     last_name = models.CharField(
         max_length=100
     )
-    email = models.EmailField()
+    email = models.EmailField(
+        max_length=254
+    )
     phone_number = models.CharField(
         max_length=20,
         blank=False
@@ -73,8 +75,8 @@ class Customer(models.Model):
         ]
 
     def save(self, *args, **kwargs):
-        if not self.customer_number:
-            with transaction.atomic():
+        with transaction.atomic():
+            if not self.customer_number:
                 last_obj = (
                     Customer.objects.select_for_update()
                     .order_by('-customer_number')
