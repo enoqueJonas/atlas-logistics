@@ -20,6 +20,6 @@ from customer import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('health/live', views.health_cheak_view),
-    path('api/v1/customers', views.customer_view)
+    path('health/live/', views.health_cheak_view),
+    path('api/v1/customers/', views.customer_view)
 ]

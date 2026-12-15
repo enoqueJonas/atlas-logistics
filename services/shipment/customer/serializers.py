@@ -13,12 +13,31 @@ class CreateCustomerSerializer(serializers.Serializer):
         max_length=100
     )
     email = serializers.EmailField()
-    phone_number = serializers.CharField(
-        max_length=16
+    phone_number = serializers.RegexField(
+        regex=r'r"\A\+[1-9][0-9]{7,14}\Z"',
+        max_length=16,
+        blank=False,
+        error_messages={
+            'invalid': 'The phone number must be a valid mobile number!'
+        }
     )
     country_code = serializers.ChoiceField(
         choices=Customer.CountryCode.choices
     )
+
+    def validate_email(self, value):
+        normalized_email = value.strip().lower()
+
+        if Customer.objects.filter(
+            email_iexact=normalized_email
+        ).exists():
+            raise serializers.ValidationError(
+                "A customer with this email already exists"
+            )
+        return normalized_email
+
+    def create(self, validated_data):
+        return Customer.objects.create(**validated_data)
 
 
 class CustomerSerializer(serializers.ModelSerializer):

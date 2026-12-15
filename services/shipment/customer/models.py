@@ -1,4 +1,5 @@
 from django.db import models, transaction
+from django.db.models.functions import Lower
 import uuid
 
 # Create your models here.
@@ -67,9 +68,10 @@ class Customer(models.Model):
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=["first_name", "last_name", "phone_number"],
-                name='unique_first_name_per_phone_number'
-            ),
+                Lower('email'),
+                name='unique_lower_case_customer_email',
+                violation_error_message='A customer with this email already exists!'
+            )
         ]
 
     def save(self, *args, **kwargs):
@@ -87,4 +89,4 @@ class Customer(models.Model):
                     next_number = 1
 
                 self.customer_number = f"CUS-{next_number:08d}"
-                super().save(*args, **kwargs)
+        super().save(*args, **kwargs)
