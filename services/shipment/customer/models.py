@@ -41,12 +41,10 @@ class Customer(models.Model):
     last_name = models.CharField(
         max_length=100
     )
-    email = models.EmailField(
-        unique=True
-    )
+    email = models.EmailField()
     phone_number = models.CharField(
-        max_length=16,
-        blank=True
+        max_length=20,
+        blank=False
     )
     country_code = models.CharField(
         max_length=2,
@@ -89,4 +87,4 @@ class Customer(models.Model):
                     next_number = 1
 
                 self.customer_number = f"CUS-{next_number:08d}"
-        super().save(*args, **kwargs)
+            super().save(*args, **kwargs)

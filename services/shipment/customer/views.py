@@ -10,7 +10,7 @@ from .models import Customer
 
 @api_view(["GET"])
 def health_cheak_view(request):
-    return Response({"status": HTTP_200_OK, "service": "shipment-service"})
+    return Response({"status": "ok", "service": "shipment-service"})
 
 
 @api_view(["GET", "POST"])
